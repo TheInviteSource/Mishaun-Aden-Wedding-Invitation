@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#33251d">
+<title>Mishaun &amp; Aden — A Fairytale Wedding</title>
+<style>
+  :root { --ink:#352b35; --plum:#79647f; --lilac:#e4d9ea; --silver:#c8c4cb; --paper:#fbf8f1; --brown:#493528; }
+  * { box-sizing:border-box }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px 16px; color:var(--ink); background:linear-gradient(180deg,#f0ebf3d9,#d5cadbbd),url('garden/moonlit-wisteria.jpg') center 55%/cover fixed; font-family:Georgia,'Times New Roman',serif; }
+  .scene { width:min(100%,820px); display:grid; justify-items:center; gap:18px; }
+  .hint { color:#5f5261; font:italic 15px Georgia,serif; letter-spacing:.05em; text-align:center; }
+  .book { width:min(100%,450px); height:min(140vw,650px); min-height:570px; position:relative; perspective:1800px; filter:drop-shadow(0 24px 24px #3a2b3540); }
+  .pages { position:absolute; inset:8px 5px 8px 24px; border-radius:5px 12px 12px 5px; background:repeating-linear-gradient(90deg,#e8e1d3 0 2px,#f8f4e9 2px 5px); box-shadow:inset 9px 0 13px #8a786635, inset -3px 0 6px #79664a38; }
+  .invite { position:absolute; inset:18px 22px 18px 40px; overflow:auto; display:grid; place-items:center; text-align:center; padding:32px; border:1px solid #c7b9cb; border-radius:3px 9px 9px 3px; background:linear-gradient(180deg,#fbf8f176,#f8f4f18a),url('garden/wisteria-gate.jpg') center 45%/cover; box-shadow:inset 0 0 0 7px #f3eef2,inset 0 0 0 8px #ddd2df; }
+  .invite::before,.invite::after { content:'❧'; position:absolute; font-size:34px; color:#9d88a3; opacity:.72 }
+  .invite::before { left:23px; top:18px } .invite::after { right:23px; bottom:18px; transform:rotate(180deg) }
+  .content { max-width:460px; position:relative; z-index:1; padding:15px 24px; border:1px solid #c9bdcc; outline:5px solid #f8f4efc9; background:#fbf8f1dc; box-shadow:0 8px 28px #40334130; backdrop-filter:blur(2px); }
+  .gazebo { position:absolute; width:145px; height:100px; object-fit:contain; right:14px; bottom:12px; opacity:.7; mix-blend-mode:multiply; pointer-events:none; }
+  .eyebrow { color:#8b758f; text-transform:uppercase; letter-spacing:.24em; font-size:11px; }
+  h1 { margin:9px 0 2px; color:#57435e; font-size:clamp(32px,6vw,52px); font-weight:normal; line-height:1.02; }
+  .amp { display:block; color:#9d88a3; font-style:italic; font-size:.62em; line-height:1.05; margin:3px 0; }
+  .flourish { color:#a28ca8; letter-spacing:.32em; margin:12px 0; font-size:15px; }
+  .intro { font-style:italic; margin:8px 0 15px; font-size:15px; color:#685c69; }
+  .details { margin:0 auto 13px; padding:11px 0; width:min(100%,370px); border-top:1px solid #d6cbd8; border-bottom:1px solid #d6cbd8; line-height:1.6; font-size:15px; }
+  .date { font-size:18px; color:#594660; }
+  .venue { font-style:italic; color:#75627b; }
+  .rsvp { font-size:13px; line-height:1.75; color:#665b68; }
+  .rsvp a { color:#594660; text-decoration-color:#b6a5bb; text-underline-offset:3px; white-space:nowrap }
+  .cover { appearance:none; position:absolute; inset:0; z-index:3; padding:0; border:0; border-radius:7px 15px 15px 7px; transform-origin:left center; transform-style:preserve-3d; transition:transform 1.25s cubic-bezier(.2,.75,.2,1),visibility 1.25s; cursor:pointer; background:transparent; color:#eadfce; text-align:center; }
+  .cover-face { position:absolute; inset:0; border-radius:7px 15px 15px 7px; backface-visibility:hidden; display:flex; align-items:center; justify-content:center; padding:28px; background:#392417 url('garden/ornate-ma-cover.jpg') center/cover no-repeat; box-shadow:inset 5px 0 11px #1d140e55,inset -3px 0 8px #a2825a35; }
+  .cover-face::before { content:''; position:absolute; inset:15px; border:1px solid #c0a984; border-radius:4px 11px 11px 4px; box-shadow:inset 0 0 0 4px #59432f,inset 0 0 0 5px #b79d74; opacity:.82; }
+  .cover-back { transform:rotateY(180deg); background:#4c382b; }
+  .cover-copy { position:relative; width:100%; z-index:1; }
+  .ornament { font-size:30px; color:#c4b18e; margin-bottom:13px; }
+  .cover-title { font-size:clamp(27px,5vw,43px); letter-spacing:.09em; line-height:1.35; text-shadow:0 2px 4px #20160f; }
+  .cover-sub { margin-top:16px; color:#d9cdbb; font-size:13px; letter-spacing:.22em; text-transform:uppercase; }
+  .cover-rule { width:min(220px,60%); height:1px; margin:18px auto; background:linear-gradient(90deg,transparent,#c0a984,transparent); }
+  .cover-hint { font-size:12px; color:#d1c1aa; font-style:italic; }
+  .book.open .cover { transform:rotateY(-156deg); visibility:hidden; }
+  .cover:focus-visible { outline:3px solid #d9c8e4; outline-offset:5px; }
+  .replay { border:1px solid #938295; background:#ffffff75; border-radius:99px; padding:9px 18px; color:#574b59; font:14px Georgia,serif; cursor:pointer; }
+  .replay:hover { background:#fff }
+  @media(max-width:540px) { .book { min-height:560px; height: min(150vw,650px) } .invite { inset:13px 14px 13px 31px; padding:21px 15px } .content { padding:13px 18px; } .gazebo { width:104px; height:74px; right:8px; bottom:7px; } .cover-face::before { inset:10px } .details { font-size:14px } .invite::before { left:14px; top:10px } .invite::after { right:14px; bottom:10px } }
+  .cover-face::before { content:none; }
+  .cover-copy { display:none; }
+  @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms!important; scroll-behavior:auto!important } }
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="book" id="book" aria-label="Interactive wedding invitation book">
+    <div class="pages" aria-hidden="true"></div>
+    <article class="invite" aria-label="Wedding invitation">
+      <img class="gazebo" src="garden/lilac-gazebo.jpg" alt="" aria-hidden="true">
+      <div class="content">
+        <div class="eyebrow">A garden fairytale begins</div>
+        <h1><span class="name">Mishaun</span><span class="amp">&amp;</span><span class="name">Aden</span></h1>
+        <div class="flourish">✦ &nbsp; ❧ &nbsp; ✦</div>
+        <p class="intro">Together with their families,<br>invite you to celebrate their wedding</p>
+        <div class="details">
+          <div class="date">Thursday, 3rd December 2026</div>
+          <div>6pm-9pm</div>
+          <div class="venue">Railroad Sanctuary</div>
+          <div>10 Bottom Road, Zeekoevlei</div>
+        </div>
+        <div class="rsvp">Kindly RSVP by Monday, 30th November 2026<br>
+          Shawn Riley: <a href="tel:+27833347249">083 334 2479</a><br>
+          Mabel Riley: <a href="tel:+27825722292">082 572 2292</a>
+        </div>
+        <div class="flourish">❧</div>
+      </div>
+    </article>
+    <button class="cover" id="cover" type="button" aria-label="Open the wedding invitation" aria-expanded="false">
+      <span class="cover-face">
+        <span class="cover-copy"><span class="ornament">❧</span><br><span class="cover-title">A Tale of<br>Two Hearts</span><span class="cover-rule"></span><span class="cover-sub">Mishaun &amp; Aden</span><br><span class="cover-hint">A little story awaits within</span></span>
+      </span>
+      <span class="cover-face cover-back" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="hint" id="hint">Click or tap the book to open your invitation</div>
+  <button class="replay" id="replay" type="button" hidden>Close the book</button>
+</main>
+<script>
+  const book = document.getElementById('book');
+  const cover = document.getElementById('cover');
+  const replay = document.getElementById('replay');
+  const hint = document.getElementById('hint');
+  function openBook() {
+    book.classList.add('open');
+    cover.setAttribute('aria-expanded','true');
+    cover.setAttribute('aria-label','Invitation opened');
+    hint.textContent = 'A day of love, beneath the garden sky';
+    replay.hidden = false;
+  }
+  function closeBook() {
+    book.classList.remove('open');
+    cover.setAttribute('aria-expanded','false');
+    cover.setAttribute('aria-label','Open the wedding invitation');
+    hint.textContent = 'Click or tap the book to open your invitation';
+    replay.hidden = true;
+  }
+  cover.addEventListener('click', openBook);
+  replay.addEventListener('click', closeBook);
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
